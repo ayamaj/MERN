@@ -5,6 +5,7 @@ import api from '../services/api';
 export default function ArticleCreate() {
   const [titre, setTitre] = useState('');
   const [categorie, setCategorie] = useState('Cybersecurite');
+  const [ton, setTon] = useState('Académique');
   const [contenu, setContenu] = useState('');
   const [erreur, setErreur] = useState('');
   const navigate = useNavigate();
@@ -39,7 +40,7 @@ export default function ArticleCreate() {
         setLoadingAI(true);
 
         // Intercepteur Axios : JWT automatique
-        const res = await api.post('/ai/draft', { titre });
+        const res = await api.post('/ai/draft', { titre, ton });
 
         setContenu(res.data.brouillon);
 
@@ -70,6 +71,14 @@ export default function ArticleCreate() {
             <option value="Architecture">Architecture</option>
             <option value="Front-End">Front-End</option>
             <option value="Back-End">Back-End</option>
+          </select>
+        </div>
+        <div>
+          <label style={{ display: 'block', fontWeight: 'bold', fontSize: '0.85rem', marginBottom: '4px' }}>Ton</label>
+          <select value={ton} onChange={(e) => setTon(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
+            <option value="Académique">Académique</option>
+            <option value="Vulgarisation">Vulgarisation</option>
+            <option value="Synthétique">Synthétique</option>
           </select>
         </div>
         <div>

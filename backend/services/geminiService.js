@@ -36,17 +36,21 @@ function getModel() {
     return process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 }
 
-async function genererBrouillon(titre) {
+async function genererBrouillon(titre, ton) {
     const apiKey = getApiKey();
     if (!apiKey) {
         return `[Mode Demo] Brouillon structure pour "${titre}" : probleme technique, architecture MERN (React + Express + MongoDB) et bonne pratique JWT.`;
     }
 
     const ai = new GoogleGenAI({ apiKey });
+    const systemInstruction = SYSTEM_INSTRUCTION.replace(
+        'FORMAT :',
+        `FORMAT : Ton de redaction : ${ton || 'Académique'}.`
+    );
     const interaction = await ai.interactions.create({
         model: getModel(),
         store: false,
-        system_instruction: SYSTEM_INSTRUCTION,
+        system_instruction: systemInstruction,
         input: [
             'TACHE : Redige un brouillon d article technique clair sur le sujet ci-dessous.',
             `<sujet>${titre}</sujet>`
