@@ -13,8 +13,13 @@ export default function ArticleList() {
         const res = await api.get('/articles');
         setArticles(res.data.articles);
       } catch (err) {
-        setError('Serveur Express injoignable (port 5000).');
-      } finally {
+  console.error('Erreur API:', err);
+  setError(
+    err.response
+      ? `Erreur ${err.response.status}: ${JSON.stringify(err.response.data)}`
+      : `Erreur réseau: ${err.message}`
+  );
+} finally {
         setLoading(false);
       }
     }
