@@ -5,7 +5,7 @@ export default function Accueil() {
   return (
     <div style={{ textAlign: 'center', padding: '40px 0' }}>
       <h2 style={{ fontSize: '2.4rem', fontWeight: 'bold', color: '#1e3a8a', marginBottom: '14px' }}>
-        Portail de Recherche & Publications MERN
+        Portail de Recherche & Publications MERN aya
       </h2>
       <p style={{ fontSize: '1.15rem', color: '#475569', maxWidth: '650px', margin: '0 auto 28px' }}>
         Bienvenue sur la plateforme Single Page Application (SPA). Naviguez instantanément entre les catalogues de recherche, la lecture d'articles et la soumission de travaux sans rechargement de page.
