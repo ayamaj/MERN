@@ -2,6 +2,7 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
+const mongoose = require("mongoose");
 
 const articleRoutes = require("./routes/articleRoutes");
 const userRoutes = require("./routes/userRoutes");
@@ -31,6 +32,26 @@ app.use("/api/users", userRoutes);
 
 // Routes IA
 app.use("/api/ai", aiRoutes);
+
+app.get("/api/health", (_req, res) => {
+    const databaseReadyState = mongoose.connection.readyState;
+    const databaseStatus = [
+        "disconnected",
+        "connected",
+        "connecting",
+        "disconnecting"
+    ][databaseReadyState] || "unknown";
+    const databaseConnected = databaseStatus === "connected";
+
+    res.status(databaseConnected ? 200 : 503).json({
+        status: databaseConnected ? "ok" : "unavailable",
+        database: {
+            status: databaseStatus,
+            readyState: databaseReadyState
+        },
+        uptimeSeconds: Math.floor(process.uptime())
+    });
+});
 
 app.get("/", (_req, res) => {
     res.status(200).json({ message: "API MERN opérationnelle" });
