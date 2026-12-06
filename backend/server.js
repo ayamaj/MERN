@@ -2,7 +2,6 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
-const path = require("path");
 
 const articleRoutes = require("./routes/articleRoutes");
 const userRoutes = require("./routes/userRoutes");
@@ -15,7 +14,6 @@ dotenv.config();
 // Initialiser Express
 const app = express();
 const PORT = process.env.PORT || 3000;
-const frontendDistPath = path.join(__dirname, "..", "frontend", "dist");
 const allowedOrigins = (process.env.CORS_ORIGINS || "http://localhost:5173")
     .split(",")
     .map((origin) => origin.trim())
@@ -34,13 +32,8 @@ app.use("/api/users", userRoutes);
 // Routes IA
 app.use("/api/ai", aiRoutes);
 
-// Front-End React/Vite
-app.use(express.static(frontendDistPath));
-
-app.get(/^(?!\/api(?:\/|$)).*/, (req, res, next) => {
-    res.sendFile(path.join(frontendDistPath, "index.html"), (err) => {
-        if (err) next(err);
-    });
+app.get("/", (_req, res) => {
+    res.status(200).json({ message: "API MERN opérationnelle" });
 });
 
 // Connexion à MongoDB et démarrage du serveur
@@ -50,7 +43,7 @@ const startServer = async () => {
 
         app.listen(PORT, () => {
             console.log(
-                `Serveur modulaire en écoute sur http://localhost:${PORT}`
+                `Serveur modulaire en écoute sur le port ${PORT}`
             );
         });
     } catch (err) {
