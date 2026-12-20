@@ -7,6 +7,10 @@ const mongoose = require("mongoose");
 const articleRoutes = require("./routes/articleRoutes");
 const userRoutes = require("./routes/userRoutes");
 const aiRoutes = require("./routes/aiRoutes");
+const profileRoutes = require("./routes/profileRoutes");
+const fournisseurRoutes = require("./routes/fournisseurRoutes");
+const produitRoutes = require("./routes/produitRoutes");
+const commandeRoutes = require("./routes/commandeRoutes");
 const connectDB = require("./config/db");
 
 // Charger les variables d'environnement
@@ -29,6 +33,14 @@ app.use("/api/articles", articleRoutes);
 
 // Routes Users
 app.use("/api/users", userRoutes);
+
+// Routes Profils
+app.use("/api/profiles", profileRoutes);
+
+// Routes Stock
+app.use("/api/fournisseurs", fournisseurRoutes);
+app.use("/api/produits", produitRoutes);
+app.use("/api/commandes", commandeRoutes);
 
 // Routes IA
 app.use("/api/ai", aiRoutes);
