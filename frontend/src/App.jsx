@@ -18,6 +18,8 @@ import Fournisseurs from './pages/Fournisseurs';
 import FournisseurForm from './pages/FournisseurForm';
 import Panier from './pages/Panier';
 import Commandes from './pages/Commandes';
+import Dashboard from './pages/Dashboard';
+import Profil from './pages/Profil';
 
 export default function App() {
   return (
@@ -53,6 +55,9 @@ export default function App() {
 
         <Route path="panier" element={<ProtectedRoute><Panier /></ProtectedRoute>} />
         <Route path="commandes" element={<ProtectedRoute><Commandes /></ProtectedRoute>} />
+
+        <Route path="dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="profil" element={<ProtectedRoute><Profil /></ProtectedRoute>} />
 
         <Route path="*" element={<NotFound />} />
 

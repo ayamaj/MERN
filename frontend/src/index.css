@@ -540,3 +540,14 @@ body {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Tableau de bord : deux panneaux côte à côte */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 800px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}

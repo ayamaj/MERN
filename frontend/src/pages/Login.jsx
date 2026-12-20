@@ -31,7 +31,7 @@ export default function Login() {
         user: { _id, name, email: userEmail, role }
       }));
 
-      navigate('/articles');
+      navigate('/dashboard');
 
     } catch (err) {
       setErreur(
