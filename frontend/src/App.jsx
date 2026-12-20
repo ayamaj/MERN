@@ -3,6 +3,7 @@ import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import RootLayout from './layouts/RootLayout';
 import ProtectedRoute from './components/ProtectedRoute';
+import AdminRoute from './components/AdminRoute';
 
 import Accueil from './pages/Accueil';
 import ArticleList from './pages/ArticleList';
@@ -11,6 +12,8 @@ import ArticleCreate from './pages/ArticleCreate';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import NotFound from './pages/NotFound';
+import Produits from './pages/Produits';
+import ProduitForm from './pages/ProduitForm';
 
 export default function App() {
   return (
@@ -35,6 +38,10 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+
+        <Route path="produits" element={<ProtectedRoute><Produits /></ProtectedRoute>} />
+        <Route path="produits/nouveau" element={<AdminRoute><ProduitForm /></AdminRoute>} />
+        <Route path="produits/:id/modifier" element={<AdminRoute><ProduitForm /></AdminRoute>} />
 
         <Route path="*" element={<NotFound />} />
 

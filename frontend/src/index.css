@@ -453,3 +453,39 @@ body {
   .main-content { padding: 20px 16px; }
   .form-row     { grid-template-columns: 1fr; }
 }
+
+/* Boutons d'action dans un tableau */
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Message quand une liste est vide */
+.empty {
+  color: var(--muted);
+  padding: 12px 0;
+}
+
+/* Boutons en bas d'un formulaire */
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Cases à cocher (choix des fournisseurs) */
+.checkbox-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.form-group .checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
