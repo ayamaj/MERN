@@ -489,3 +489,15 @@ body {
   font-weight: 500;
   cursor: pointer;
 }
+
+/* Titre de panneau avec un bouton à droite */
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.panel-title h2 {
+  margin-bottom: 0;
+}

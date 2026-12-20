@@ -14,6 +14,8 @@ import Register from './pages/Register';
 import NotFound from './pages/NotFound';
 import Produits from './pages/Produits';
 import ProduitForm from './pages/ProduitForm';
+import Fournisseurs from './pages/Fournisseurs';
+import FournisseurForm from './pages/FournisseurForm';
 
 export default function App() {
   return (
@@ -42,6 +44,10 @@ export default function App() {
         <Route path="produits" element={<ProtectedRoute><Produits /></ProtectedRoute>} />
         <Route path="produits/nouveau" element={<AdminRoute><ProduitForm /></AdminRoute>} />
         <Route path="produits/:id/modifier" element={<AdminRoute><ProduitForm /></AdminRoute>} />
+
+        <Route path="fournisseurs" element={<ProtectedRoute><Fournisseurs /></ProtectedRoute>} />
+        <Route path="fournisseurs/nouveau" element={<AdminRoute><FournisseurForm /></AdminRoute>} />
+        <Route path="fournisseurs/:id/modifier" element={<AdminRoute><FournisseurForm /></AdminRoute>} />
 
         <Route path="*" element={<NotFound />} />
 
