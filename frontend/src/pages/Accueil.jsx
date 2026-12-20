@@ -1,23 +1,27 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
 export default function Accueil() {
+  const user = useSelector((state) => state.auth.user);
+
   return (
-    <div style={{ textAlign: 'center', padding: '40px 0' }}>
-      <h2 style={{ fontSize: '2.4rem', fontWeight: 'bold', color: '#1e3a8a', marginBottom: '14px' }}>
-        Portail de Recherche & Publications MERN aya
-      </h2>
-      <p style={{ fontSize: '1.15rem', color: '#475569', maxWidth: '650px', margin: '0 auto 28px' }}>
-        Bienvenue sur la plateforme Single Page Application (SPA). Naviguez instantanément entre les catalogues de recherche, la lecture d'articles et la soumission de travaux sans rechargement de page.
+    <div className="hero">
+      <h1>Gérez votre stock et vos commandes <span>simplement</span></h1>
+      <p>
+        StockPro centralise vos produits, vos fournisseurs et vos commandes.
+        Suivez les quantités et repérez les ruptures avant qu'elles n'arrivent.
       </p>
 
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '14px' }}>
-        <Link to="/articles" className="btn-primary">
-          Explorer les Articles &rarr;
-        </Link>
-        <Link to="/nouveau" style={{ padding: '10px 18px', borderRadius: '8px', border: '1px solid #cbd5e1', textDecoration: 'none', color: '#0f172a', fontWeight: '600' }}>
-          Publier un Travail
-        </Link>
+      <div className="hero-actions">
+        {user ? (
+          <Link to="/produits" className="btn-primary">Voir les produits</Link>
+        ) : (
+          <>
+            <Link to="/login" className="btn-primary">Se connecter</Link>
+            <Link to="/register" className="btn">Créer un compte</Link>
+          </>
+        )}
       </div>
     </div>
   );

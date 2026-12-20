@@ -27,14 +27,14 @@ export default function Navbar() {
             fontSize: '1.2rem',
             fontWeight: 'bold'
           }}>
-            Polytech Portal -- MERN S8
+            StockPro
           </h1>
 
           <p style={{
             fontSize: '0.8rem',
             color: '#93c5fd'
           }}>
-            Authentification JWT avec Redux Toolkit
+            Gestion de stock et des commandes
           </p>
         </div>
 

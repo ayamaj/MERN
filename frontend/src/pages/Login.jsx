@@ -6,8 +6,8 @@ import api from '../services/api';
 import { loginSuccess } from '../redux/authSlice';
 
 export default function Login() {
-  const [email, setEmail] = useState('etudiant@polytecsousse.tn');
-  const [password, setPassword] = useState('mern2026');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [erreur, setErreur] = useState('');
 
   const dispatch = useDispatch();
@@ -41,81 +41,42 @@ export default function Login() {
   };
 
   return (
-    <div style={{
-      maxWidth: '420px',
-      margin: '24px auto',
-      background: 'white',
-      padding: '26px',
-      borderRadius: '12px',
-      border: '1px solid #e2e8f0'
-    }}>
+    <div className="auth-card">
+      <h1>Connexion</h1>
+      <p className="subtitle">Accédez à votre espace de gestion de stock</p>
 
-      <h2 style={{
-        fontSize: '1.4rem',
-        fontWeight: 'bold',
-        marginBottom: '14px'
-      }}>
-        Connexion (JWT + Redux)
-      </h2>
+      {erreur && <div className="alert alert-error">{erreur}</div>}
 
-      {erreur && (
-        <p style={{
-          background: '#fef2f2',
-          color: '#b91c1c',
-          padding: '10px',
-          borderRadius: '6px',
-          marginBottom: '12px'
-        }}>
-          {erreur}
-        </p>
-      )}
+      <form onSubmit={handleSubmit} className="form">
+        <div className="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            className="form-control"
+            placeholder="nom@entreprise.tn"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
 
-      <form
-        onSubmit={handleSubmit}
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '12px'
-        }}
-      >
+        <div className="form-group">
+          <label>Mot de passe</label>
+          <input
+            type="password"
+            className="form-control"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
 
-        <input
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          style={{
-            padding: '10px',
-            borderRadius: '6px',
-            border: '1px solid #cbd5e1'
-          }}
-        />
-
-        <input
-          type="password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          style={{
-            padding: '10px',
-            borderRadius: '6px',
-            border: '1px solid #cbd5e1'
-          }}
-        />
-
-        <button type="submit" className="btn-primary">
-          Se connecter
-        </button>
-
+        <button type="submit" className="btn-primary">Se connecter</button>
       </form>
 
-      <p style={{
-        marginTop: '14px',
-        fontSize: '0.85rem'
-      }}>
-        Pas de compte ? <Link to="/register">Creer un compte</Link>
+      <p className="auth-footer">
+        Pas de compte ? <Link to="/register">Créer un compte</Link>
       </p>
-
     </div>
   );
 }
