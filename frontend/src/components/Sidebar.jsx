@@ -2,6 +2,7 @@ import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { logout } from '../redux/authSlice';
+import { viderPanier } from '../redux/panierSlice';
 
 // Ajoute la classe "active" sur le lien de la page courante
 const linkClass = ({ isActive }) =>
@@ -9,10 +10,12 @@ const linkClass = ({ isActive }) =>
 
 export default function Sidebar() {
   const user = useSelector((state) => state.auth.user);
+  const nbPanier = useSelector((state) => state.panier.lignes.length);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleLogout = () => {
+    dispatch(viderPanier());
     dispatch(logout());
     navigate('/login');
   };
@@ -25,7 +28,9 @@ export default function Sidebar() {
       <NavLink to="/produits" className={linkClass}>Produits</NavLink>
       <NavLink to="/fournisseurs" className={linkClass}>Fournisseurs</NavLink>
       <NavLink to="/commandes" className={linkClass}>Commandes</NavLink>
-      <NavLink to="/panier" className={linkClass}>Panier</NavLink>
+      <NavLink to="/panier" className={linkClass}>
+        Panier {nbPanier > 0 && <span className="sidebar-count">{nbPanier}</span>}
+      </NavLink>
       <NavLink to="/profil" className={linkClass}>Mon profil</NavLink>
 
       <p className="sidebar-title">Autres</p>

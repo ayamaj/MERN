@@ -1,15 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import api from '../services/api';
+import { ajouterAuPanier } from '../redux/panierSlice';
 import PageHeader from '../components/PageHeader';
 import StockBadge from '../components/StockBadge';
 
 export default function Produits() {
   const user = useSelector((state) => state.auth.user);
   const isAdmin = user.role === 'admin';
+  const dispatch = useDispatch();
 
   const [produits, setProduits] = useState([]);
+  const [message, setMessage] = useState('');
   const [recherche, setRecherche] = useState('');
   const [loading, setLoading] = useState(true);
   const [erreur, setErreur] = useState('');
@@ -36,10 +39,15 @@ export default function Produits() {
     try {
       await api.delete(`/produits/${id}`);
       // On retire le produit de la liste sans recharger la page
-      setProduits(produits.filter((p) => p._id !== id));
+      setProduits((prev) => prev.filter((p) => p._id !== id));
     } catch (err) {
       setErreur(err.response?.data?.message || 'Erreur lors de la suppression');
     }
+  };
+
+  const handleAjouter = (produit) => {
+    dispatch(ajouterAuPanier(produit));
+    setMessage(`${produit.nom} ajouté au panier`);
   };
 
   // Filtre par nom, référence ou catégorie
@@ -61,6 +69,7 @@ export default function Produits() {
       </PageHeader>
 
       {erreur && <div className="alert alert-error">{erreur}</div>}
+      {message && <div className="alert alert-success">{message}</div>}
 
       <div className="panel">
         <input
@@ -86,7 +95,7 @@ export default function Produits() {
                   <th>Quantité</th>
                   <th>État</th>
                   <th>Fournisseurs</th>
-                  {isAdmin && <th>Actions</th>}
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -99,14 +108,23 @@ export default function Produits() {
                     <td>{p.quantite}</td>
                     <td><StockBadge quantite={p.quantite} seuilAlerte={p.seuilAlerte} /></td>
                     <td>{p.fournisseurs.map((f) => f.nom).join(', ') || '—'}</td>
-                    {isAdmin && (
-                      <td className="actions">
-                        <Link to={`/produits/${p._id}/modifier`} className="btn btn-sm">Modifier</Link>
-                        <button className="btn btn-sm btn-danger" onClick={() => handleDelete(p._id, p.nom)}>
-                          Supprimer
-                        </button>
-                      </td>
-                    )}
+                    <td className="actions">
+                      <button
+                        className="btn btn-sm btn-success"
+                        onClick={() => handleAjouter(p)}
+                        disabled={p.quantite === 0}
+                      >
+                        + Panier
+                      </button>
+                      {isAdmin && (
+                        <>
+                          <Link to={`/produits/${p._id}/modifier`} className="btn btn-sm">Modifier</Link>
+                          <button className="btn btn-sm btn-danger" onClick={() => handleDelete(p._id, p.nom)}>
+                            Supprimer
+                          </button>
+                        </>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

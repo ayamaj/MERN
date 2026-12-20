@@ -46,7 +46,7 @@ export default function Fournisseurs() {
     try {
       setErreur('');
       await api.delete(`/fournisseurs/${id}`);
-      setFournisseurs(fournisseurs.filter((f) => f._id !== id));
+      setFournisseurs((prev) => prev.filter((f) => f._id !== id));
 
       // Si ses produits étaient affichés, on ferme le panneau
       if (selection?.fournisseur._id === id) setSelection(null);
