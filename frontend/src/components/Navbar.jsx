@@ -10,11 +10,7 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   return (
-    <header style={{
-      backgroundColor: '#1e3a8a',
-      color: 'white',
-      padding: '14px 20px'
-    }}>
+    <header className="topbar">
 
       <div className="container" style={{
         display: 'flex',

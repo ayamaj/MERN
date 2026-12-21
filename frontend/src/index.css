@@ -551,3 +551,266 @@ body {
 @media (max-width: 800px) {
   .dashboard-grid { grid-template-columns: 1fr; }
 }
+
+/* ===================== Thème bleu ciel + animations ===================== */
+/* Cette section remplace seulement l'apparence : aucune logique React n'est touchée. */
+:root {
+  --primary: #0284c7;        /* bleu ciel foncé (boutons, liens actifs) */
+  --primary-hover: #0369a1;
+  --accent: #38bdf8;         /* bleu ciel vif (décorations) */
+  --sky-50: #f0f9ff;
+  --sky-100: #e0f2fe;
+  --sky-200: #bae6fd;
+  --sidebar: #0c4a6e;
+  --border: #e0f2fe;
+  --info-bg: #e0f2fe;     --info: #075985;
+  --shadow: 0 1px 3px rgba(2, 132, 199, 0.08), 0 8px 24px rgba(2, 132, 199, 0.06);
+  --shadow-hover: 0 14px 32px rgba(2, 132, 199, 0.18);
+}
+
+body {
+  background: linear-gradient(180deg, var(--sky-50) 0%, #f8fafc 60%);
+  background-attachment: fixed;
+}
+
+/* ---------- Animations réutilisables ---------- */
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fondu {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes rebond {
+  0%   { transform: scale(0.6); }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* Chaque page apparaît en douceur quand on change de route
+   (React Router recrée la page, donc l'animation se rejoue) */
+.main-content > *,
+main.container > * {
+  animation: apparition 0.45s ease both;
+}
+
+/* ---------- Barre latérale ---------- */
+.sidebar {
+  background: linear-gradient(180deg, #0c4a6e 0%, #075985 55%, #0369a1 100%);
+  box-shadow: 4px 0 24px rgba(12, 74, 110, 0.15);
+}
+
+.sidebar-logo span { color: var(--accent); }
+
+.sidebar-link {
+  color: var(--sky-100);
+  transition: background-color 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(4px);
+}
+
+.sidebar-link.active {
+  background: white;
+  color: var(--primary-hover);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar-title { color: #7dd3fc; }
+.sidebar-user  { color: var(--sky-200); }
+
+.sidebar-count {
+  background: var(--accent);
+  color: #0c4a6e;
+  animation: rebond 0.35s ease;
+}
+
+.btn-logout { transition: background-color 0.25s, color 0.25s; }
+
+/* ---------- Barre du haut (visiteurs) ---------- */
+.topbar {
+  background: linear-gradient(90deg, #0c4a6e 0%, #0284c7 100%);
+  color: white;
+  padding: 14px 20px;
+  box-shadow: 0 4px 18px rgba(2, 132, 199, 0.2);
+}
+
+.nav-link { color: var(--sky-100); transition: background-color 0.25s, color 0.25s; }
+.nav-link:hover { background: rgba(255, 255, 255, 0.15); color: white; }
+.nav-link.active { background: white; color: var(--primary-hover); box-shadow: none; }
+
+/* ---------- En-tête de page ---------- */
+.page-header h1 { color: #0c4a6e; }
+
+/* ---------- Cartes de chiffres ---------- */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: apparition 0.5s ease both;
+}
+
+/* Fine bande dégradée en haut de chaque carte */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Les cartes arrivent l'une après l'autre */
+.stat-card:nth-child(2) { animation-delay: 0.06s; }
+.stat-card:nth-child(3) { animation-delay: 0.12s; }
+.stat-card:nth-child(4) { animation-delay: 0.18s; }
+.stat-card:nth-child(5) { animation-delay: 0.24s; }
+
+.stat-value { color: #0c4a6e; }
+
+/* ---------- Panneaux ---------- */
+.panel,
+.auth-card,
+.card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.panel { animation: apparition 0.5s ease both; animation-delay: 0.1s; }
+.panel h2 { color: #0c4a6e; }
+
+.card:hover { box-shadow: var(--shadow-hover); }
+
+/* ---------- Tableaux ---------- */
+.table th {
+  color: var(--primary-hover);
+  background: var(--sky-50);
+  border-bottom: 1px solid var(--sky-200);
+}
+
+.table th:first-child { border-top-left-radius: 10px; }
+.table th:last-child  { border-top-right-radius: 10px; }
+
+.table td { transition: background-color 0.2s; }
+.table tr:hover td { background: var(--sky-50); }
+.table tbody tr { animation: fondu 0.4s ease both; }
+
+/* ---------- Boutons ---------- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.35);
+  filter: brightness(1.05);
+}
+
+.btn {
+  border-color: var(--sky-200);
+  border-radius: 10px;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--sky-50);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+}
+
+.btn-danger:hover:not(:disabled)  { background: #fecaca; border-color: transparent; }
+.btn-success:hover:not(:disabled) { background: #bbf7d0; border-color: transparent; }
+
+.btn:active:not(:disabled),
+.btn-primary:active:not(:disabled) { transform: scale(0.97); }
+
+/* ---------- Formulaires ---------- */
+.form-control {
+  border-color: var(--sky-200);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+}
+
+.form-group .checkbox-item {
+  border-color: var(--sky-200);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.form-group .checkbox-item:hover { background: var(--sky-50); border-color: var(--accent); }
+
+/* ---------- Badges et messages ---------- */
+.status, .badge { animation: fondu 0.4s ease both; }
+.badge { background: var(--sky-100); color: var(--info); }
+
+.alert-error,
+.alert-success { animation: apparition 0.3s ease both; border-radius: 10px; }
+
+/* ---------- Connexion / Inscription ---------- */
+.auth-card {
+  border-top: 4px solid var(--accent);
+  animation: apparition 0.5s ease both;
+}
+
+.auth-card h1 { color: #0c4a6e; }
+
+/* ---------- Page d'accueil ---------- */
+.hero {
+  position: relative;
+  padding: 70px 0;
+}
+
+/* Halo bleu ciel derrière le titre */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 10px 15%;
+  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.25), transparent);
+  z-index: -1;
+}
+
+.hero h1 { color: #0c4a6e; }
+.hero h1 span {
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Les badges et petits boutons restent sur une seule ligne dans les tableaux */
+.status,
+.btn-sm {
+  white-space: nowrap;
+}
+
+/* Respect des personnes qui désactivent les animations dans leur système */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
