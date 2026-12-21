@@ -1,4 +1,5 @@
 const Profile = require('../models/profileModel');
+const { messageErreur } = require('../utils/erreurs');
 
 // GET /api/profiles/me : profil de l'utilisateur connecté
 const getMyProfile = async (req, res) => {
@@ -29,14 +30,14 @@ const createProfile = async (req, res) => {
             user: req.user._id,
             phone,
             address,
-            position
+            position: position || undefined // "" -> valeur par défaut du modèle
         });
 
         const populated = await profile.populate('user', 'name email role');
         return res.status(201).json(populated);
     } catch (err) {
         if (err.name === 'ValidationError') {
-            return res.status(400).json({ message: err.message });
+            return res.status(400).json({ message: messageErreur(err) });
         }
 
         return res.status(500).json({ message: err.message });
@@ -55,14 +56,14 @@ const updateMyProfile = async (req, res) => {
         const { phone, address, position } = req.body || {};
         if (phone !== undefined) profile.phone = phone;
         if (address !== undefined) profile.address = address;
-        if (position !== undefined) profile.position = position;
+        if (position !== undefined) profile.position = position || 'Gestionnaire de stock';
 
         const updated = await profile.save();
         const populated = await updated.populate('user', 'name email role');
         return res.status(200).json(populated);
     } catch (err) {
         if (err.name === 'ValidationError') {
-            return res.status(400).json({ message: err.message });
+            return res.status(400).json({ message: messageErreur(err) });
         }
 
         return res.status(500).json({ message: err.message });

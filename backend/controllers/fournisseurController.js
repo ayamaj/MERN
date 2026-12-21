@@ -1,5 +1,6 @@
 const Fournisseur = require('../models/fournisseurModel');
 const Produit = require('../models/produitModel');
+const { messageErreur } = require('../utils/erreurs');
 
 const getAllFournisseurs = async (req, res) => {
     try {
@@ -39,7 +40,7 @@ const createFournisseur = async (req, res) => {
         return res.status(201).json(fournisseur);
     } catch (err) {
         if (err.name === 'ValidationError') {
-            return res.status(400).json({ message: err.message });
+            return res.status(400).json({ message: messageErreur(err) });
         }
 
         return res.status(500).json({ message: err.message });
@@ -66,7 +67,7 @@ const updateFournisseur = async (req, res) => {
         }
 
         if (err.name === 'ValidationError') {
-            return res.status(400).json({ message: err.message });
+            return res.status(400).json({ message: messageErreur(err) });
         }
 
         return res.status(500).json({ message: err.message });

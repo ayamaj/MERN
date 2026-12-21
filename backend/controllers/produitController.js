@@ -1,6 +1,7 @@
 const Produit = require('../models/produitModel');
 const Fournisseur = require('../models/fournisseurModel');
 const Commande = require('../models/commandeModel');
+const { messageErreur } = require('../utils/erreurs');
 
 // Vérifie que tous les ids de fournisseurs existent vraiment en base
 const fournisseursExistent = async (fournisseurs) => {
@@ -59,7 +60,7 @@ const createProduit = async (req, res) => {
         return res.status(201).json(populated);
     } catch (err) {
         if (err.name === 'ValidationError' || err.name === 'CastError') {
-            return res.status(400).json({ message: err.message });
+            return res.status(400).json({ message: messageErreur(err) });
         }
 
         if (err.code === 11000) {
@@ -91,7 +92,7 @@ const updateProduit = async (req, res) => {
         return res.status(200).json(produit);
     } catch (err) {
         if (err.name === 'ValidationError' || err.name === 'CastError') {
-            return res.status(400).json({ message: err.message });
+            return res.status(400).json({ message: messageErreur(err) });
         }
 
         if (err.code === 11000) {

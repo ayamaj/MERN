@@ -1,5 +1,6 @@
 const Commande = require('../models/commandeModel');
 const Produit = require('../models/produitModel');
+const { messageErreur } = require('../utils/erreurs');
 
 // Ce qu'on charge avec .populate() pour chaque commande
 const populateCommande = [
@@ -60,7 +61,7 @@ const createCommande = async (req, res) => {
         }
 
         if (err.name === 'ValidationError') {
-            return res.status(400).json({ message: err.message });
+            return res.status(400).json({ message: messageErreur(err) });
         }
 
         return res.status(500).json({ message: err.message });
