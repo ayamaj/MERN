@@ -11,11 +11,13 @@ export default function ArticleDetail() {
 
   const [synthese, setSynthese] = useState(null);
   const [loadingAI, setLoadingAI] = useState(false);
+  const [erreurIA, setErreurIA] = useState('');
 
   const handleResumer = async () => {
 
     try {
         setLoadingAI(true);
+        setErreurIA('');
 
         const res = await api.post('/ai/summarize', {
             titre: article.title,
@@ -24,6 +26,8 @@ export default function ArticleDetail() {
 
         setSynthese(res.data);
 
+    } catch (err) {
+        setErreurIA(err.response?.data?.message || 'Erreur lors du résumé');
     } finally {
         setLoadingAI(false);
     }
@@ -62,7 +66,7 @@ export default function ArticleDetail() {
       }}>
 
         <span className="badge">
-          {article.categorie}
+          {article.category || 'Cybersecurite'}
         </span>
 
         {user && (
@@ -83,6 +87,8 @@ export default function ArticleDetail() {
           </button>
           )
         )}
+        {/* Résumé IA réservé aux utilisateurs connectés (route protégée) */}
+        {user && (
         <button
     type="button"
     onClick={handleResumer}
@@ -92,6 +98,9 @@ export default function ArticleDetail() {
         ? 'Analyse en cours...'
         : 'Resumer en 3 points cles'}
 </button>
+        )}
+
+{erreurIA && <p className="alert-error">{erreurIA}</p>}
 
 {synthese && (
     <div>

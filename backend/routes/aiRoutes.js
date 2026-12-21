@@ -27,7 +27,7 @@ router.post('/draft', protect, async (req, res) => {
     }
 });
 
-router.post('/summarize', async (req, res) => {
+router.post('/summarize', protect, async (req, res) => {
     const { titre, contenu } = req.body || {};
 
     if (typeof contenu !== 'string' || contenu.trim().length < 30) {
