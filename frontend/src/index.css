@@ -745,6 +745,12 @@ main.container > * {
 .card:hover { box-shadow: var(--shadow-hover); }
 
 /* ---------- Tableaux ---------- */
+/* Texte et espaces un peu réduits pour que toutes les colonnes tiennent à l'écran */
+.table { font-size: 0.86rem; }
+.table th { font-size: 0.72rem; padding: 10px 8px; }
+.table td { padding: 11px 8px; }
+.table .btn-sm { padding: 5px 8px; font-size: 0.76rem; }
+
 .table th {
   color: var(--primary-hover);
   background: var(--bleu-50);
