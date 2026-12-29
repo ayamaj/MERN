@@ -32,8 +32,8 @@ export default function ArticleList() {
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <h2 style={{ fontSize: '1.7rem', fontWeight: 'bold' }}>Catalogue Public ({articles.length})</h2>
-        <Link to="/nouveau" className="btn-primary">+ Publier (Prive)</Link>
+        <h2 style={{ fontSize: '1.7rem', fontWeight: 'bold' }}>Conseils & actualités ({articles.length})</h2>
+        <Link to="/nouveau" className="btn-primary">+ Publier un article</Link>
       </div>
       <div className="card-grid">
         {articles.map((art) => (

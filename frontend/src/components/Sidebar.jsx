@@ -22,7 +22,7 @@ export default function Sidebar() {
 
   return (
     <aside className="sidebar">
-      <div className="sidebar-logo">Stock<span>Pro</span></div>
+      <div className="sidebar-logo">AM<span>_meuble</span></div>
 
       <NavLink to="/dashboard" className={linkClass}>Tableau de bord</NavLink>
       <NavLink to="/produits" className={linkClass}>Produits</NavLink>

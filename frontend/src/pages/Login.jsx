@@ -43,7 +43,7 @@ export default function Login() {
   return (
     <div className="auth-card">
       <h1>Connexion</h1>
-      <p className="subtitle">Accédez à votre espace de gestion de stock</p>
+      <p className="subtitle">Accédez à votre espace AM_meuble</p>
 
       {erreur && <div className="alert alert-error">{erreur}</div>}
 

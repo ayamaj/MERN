@@ -1,4 +1,4 @@
-# StockPro — Gestion de stock et des commandes
+# AM_meuble — Gestion de stock et des commandes
 
 Application web MERN (MongoDB, Express, React, Node.js) pour gérer les produits, les fournisseurs, le stock et les commandes d'une entreprise.
 

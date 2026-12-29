@@ -83,7 +83,7 @@ export default function ArticleDetail() {
               fontWeight: 'bold'
             }}
           >
-            Supprimer (JWT)
+            Supprimer
           </button>
           )
         )}
@@ -139,7 +139,7 @@ export default function ArticleDetail() {
 
       <div style={{ marginTop: '24px' }}>
         <Link to="/articles">
-          &larr; Retour au catalogue
+          &larr; Retour aux articles
         </Link>
       </div>
 

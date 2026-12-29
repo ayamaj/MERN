@@ -22,7 +22,7 @@ export default function Register() {
   return (
     <div className="auth-card">
       <h1>Créer un compte</h1>
-      <p className="subtitle">Rejoignez StockPro en quelques secondes</p>
+      <p className="subtitle">Créez votre compte pour consulter le catalogue et commander</p>
 
       {erreur && <div className="alert alert-error">{erreur}</div>}
 
